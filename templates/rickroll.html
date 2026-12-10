@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Loading...</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: black;
+    overflow: hidden;
+}
+
+video {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+}
+</style>
+</head>
+<body>
+
+<video id="vid" muted playsinline preload="auto">
+    <source src="/static/video.mp4" type="video/mp4">
+</video>
+
+<script>
+const video = document.getElementById("vid");
+
+// ép phát ngay khi load
+window.addEventListener("load", () => {
+    video.play().catch(() => {});
+});
+
+// bật tiếng sau (hên xui)
+setTimeout(() => {
+    video.muted = false;
+    video.volume = 1;
+}, 300);
+</script>
+
+</body>
+</html>

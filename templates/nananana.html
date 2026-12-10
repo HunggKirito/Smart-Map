@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaflet click lấy lat lng</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+
+  <style>
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Khởi tạo map
+    const map = L.map('map').setView([16.0471, 108.2068], 8);
+
+    // Tile OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker;
+
+    // Click vào map để lấy lat lng
+    map.on('click', function (e) {
+      const lat = e.latlng.lat;
+      const lng = e.latlng.lng;
+
+      // In ra console nếu cần
+      console.log('Lat:', lat, 'Lng:', lng);
+
+      // Nếu đã có marker cũ thì xóa
+      if (marker) {
+        map.removeLayer(marker);
+      }
+
+      // Tạo marker mới tại điểm click
+      marker = L.marker([lat, lng]).addTo(map);
+
+      // Hiện popup
+      marker.bindPopup(`
+        <b>Tọa độ bạn vừa click</b><br>
+        Lat: ${lat.toFixed(6)}<br>
+        Lng: ${lng.toFixed(6)}
+      `).openPopup();
+    });
+  </script>
+</body>
+</html>

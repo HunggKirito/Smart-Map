@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="/static/admin/admin.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🛠️</div>
+      <div>
+        <div class="title">Admin Panel</div>
+        <div class="subtitle">Flags • Cache • Logs (SSE)</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="pill" id="pillServer">● Server</div>
+      <div class="meta">
+        <div class="label">Server time</div>
+        <div class="value mono" id="serverTime">—</div>
+      </div>
+      <div class="meta">
+        <div class="label">Cache</div>
+        <div class="value mono" id="cacheInfo">—</div>
+      </div>
+      <button class="btn" id="btnPing">Ping</button>
+      <a class="btn vscode-btn"
+        href="https://dnsm.ddns.net/vudinhtrongthang/vscode/?folder=/home/ubuntu/smart_map"
+        target="_blank"
+        rel="noreferrer"
+        title="Open VSCode">
+        <img src="/static/icons/vscode.png" class="vscode-icon" alt="">
+      </a>
+      <form action="/vudinhtrongthang/logout" method="post" style="margin:0;">
+        <button class="btn danger" type="submit">Logout</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="dashboard">Tổng quan</button>
+      <button class="tab" data-tab="flags">Feature flags</button>
+      <button class="tab" data-tab="logs">Logs (DChat/Web/Full)</button>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section class="panel tabpane active" id="tab-dashboard">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h">
+            <div>
+              <div class="card-t">Cache</div>
+              <div class="card-s">Xoá cache + warm lại</div>
+            </div>
+            <div class="row">
+              <button class="btn danger" id="btnCacheClear">Xoá cache</button>
+              <button class="btn" id="btnCacheRefresh">Refresh</button>
+            </div>
+          </div>
+          <div class="card-b">
+            <pre class="code" id="cacheStatus">—</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <div>
+              <div class="card-t">Quick links</div>
+              <div class="card-s">Mở trang logs riêng (nếu ông vẫn dùng)</div>
+            </div>
+          </div>
+          <div class="card-b">
+            <div class="links">
+              <a class="link" href="/vudinhtrongthang/chatlog" target="_blank" rel="noreferrer">/chatlog</a>
+              <a class="link" href="/vudinhtrongthang/weblog" target="_blank" rel="noreferrer">/weblog</a>
+              <a class="link" href="/vudinhtrongthang/fulllog" target="_blank" rel="noreferrer">/fulllog</a>
+            </div>
+            <div class="hint">
+              Nếu ông đã bỏ mấy page riêng và chỉ dùng viewer trong tab “Logs” thì vẫn ok.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGS -->
+    <section class="panel tabpane" id="tab-flags">
+      <div class="panel-h">
+        <div>
+          <div class="panel-t">Feature flags</div>
+          <div class="panel-s">Bật/tắt tính năng runtime (lưu vào admin_flags.json)</div>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnFlagsReload">Reload</button>
+          <button class="btn primary" id="btnFlagsSave">Save</button>
+        </div>
+      </div>
+      <div class="panel-b">
+        <div class="flags" id="flagsBox"></div>
+        <div class="muted small" id="flagsMsg"></div>
+      </div>
+    </section>
+
+    <!-- LOGS -->
+    <section class="panel tabpane" id="tab-logs">
+      <div class="panel-h">
+        <div>
+          <div class="panel-t">Logs viewer (SSE)</div>
+          <div class="panel-s">DChatLog: user/entities/querytype/categories/context/docs • WebLog: HTTP/geojson • FullLog: tất cả</div>
+        </div>
+        <div class="row">
+          <select class="select" id="logKind">
+            <option value="chat">DChatLog</option>
+            <option value="web">WebLog</option>
+            <option value="full">FullLog</option>
+          </select>
+          <button class="btn" id="btnConnect">Connect</button>
+          <button class="btn" id="btnPause">Pause</button>
+          <button class="btn danger" id="btnClearLog">Clear RAM</button>
+        </div>
+      </div>
+
+      <div class="panel-b">
+        <div class="logbar">
+          <div class="pill" id="pillSSE">● disconnected</div>
+          <label class="chk"><input type="checkbox" id="chkWrap" checked> Wrap</label>
+          <label class="chk"><input type="checkbox" id="chkAuto" checked> Auto-scroll</label>
+          <button class="btn ghost" id="btnCopy">Copy</button>
+          <button class="btn ghost" id="btnClearView">Clear view</button>
+        </div>
+
+        <pre class="log mono" id="logBox"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="muted small">BasicAuth protected • SSE uses keep-alive • Nếu Nginx: nhớ tắt buffering cho SSE.</div>
+  </footer>
+
+  <script src="/static/admin/admin.js"></script>
+</body>
+</html>

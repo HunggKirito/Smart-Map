@@ -1,0 +1,22 @@
+# Web application
+Flask
+Werkzeug
+requests
+shapely
+beautifulsoup4
+
+# Retrieval, vector database, and Ollama client
+chromadb
+langchain-text-splitters
+langchain-chroma
+langchain-ollama
+ollama
+
+# Document ingestion and the Hugging Face retrieval script (test.py)
+python-docx
+langchain-community
+sentence-transformers
+
+# Linux launcher in run.sh (Gunicorn is not supported on Windows)
+watchdog[watchmedo]
+gunicorn; sys_platform != "win32"

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DNSM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='smart_map.css') }}?v=mobile22">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="topbar">
+        <div class="logo">Đà Nẵng Smart Map</div>
+        <div class="search-bar">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Tìm xã, phường, địa điểm...">
+                <div id="suggestBox" class="suggest-box"></div>
+            </div>
+            <button id="searchBtn">Tìm</button>
+        </div>
+    </div>
+    <div class="container">
+        <div id="main-view">
+            <div id="map" tabindex="0"></div>
+            <div id="map-loading">
+                <span>Đang tải bản đồ</span><span id="loading-dots">...</span>
+            </div>
+            <div id="controlRail" class="control-rail">
+                <div class="rail-actions">
+                    <button id="settingsBtn" class="rail-btn" title="Cài đặt">⚙</button>
+                    <button id="favoritesBtn" class="rail-btn" title="Yêu thích">★</button>
+                    <button id="chatbotRailBtn" class="rail-btn" title="Mở/Tắt chatbot">💬</button>
+                </div>
+                <div id="settingsPanel" class="settings-panel">
+                    <div class="setting-group">
+                        <div class="setting-title">Giao diện</div>
+                        <div class="setting-options">
+                            <button id="toggleChatbot" data-model="Ẩn/Hiện chatbot">
+                                Chatbot
+                            </button>
+                            <button id="toggleHover" data-model="Bật/Tắt hover">
+                                Hover
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="favoritesPanel" class="favorites-panel">
+                    <div class="panel-header">
+                        <span>Yêu thích</span>
+                        <button id="favoritesClose" class="panel-close">×</button>
+                    </div>
+                    <div class="favorites-actions">
+                        <button id="favoritesClear" class="favorites-clear">Xóa tất cả</button>
+                    </div>
+                    <div class="favorites-section">
+                        <div class="favorites-section-title">Địa điểm</div>
+                        <div id="favoritesPlaces" class="favorites-list"></div>
+                    </div>
+                    <div class="favorites-section">
+                        <div class="favorites-section-title">Xã/Phường</div>
+                        <div id="favoritesXa" class="favorites-list"></div>
+                    </div>
+                    <div id="favoritesEmpty" class="favorites-empty">Chưa có mục yêu thích.</div>
+                </div>
+            </div>
+            <div id="infoPanel" class="info-panel">
+                <div class="panel-header">
+                    <span>Thông tin địa điểm</span>
+                    <button id="infoClose" class="panel-close">×</button>
+                </div>
+                <div class="intro-card">
+                    <div class="intro-image">
+                        <span>Ảnh giới thiệu</span>
+                        <div class="intro-image-nav" aria-label="Điều hướng ảnh giới thiệu">
+                            <button id="imgPrevBtn" type="button" class="intro-image-btn" aria-label="Ảnh trước">❮</button>
+                            <div id="imgIndex" class="intro-image-index">0/0</div>
+                            <button id="imgNextBtn" type="button" class="intro-image-btn" aria-label="Ảnh tiếp">❯</button>
+                        </div>
+                    </div>
+                    <div class="intro-text">
+                        Thông tin giới thiệu về bản đồ thông minh và các tiện ích chính.
+                    </div>
+                </div>
+                <div class="info-box">
+                    Chọn một địa điểm trên bản đồ để xem thông tin.
+                </div>
+                <button class="fav-btn">Thêm yêu thích</button>
+                <button id="askChatbotBtn" class="ask-btn">Hỏi chatbot</button>
+            </div>
+            <button id="infoToggle" class="info-toggle" aria-label="Thu gọn">❮</button>
+            <div id="chatbotPanel" class="chatbot-panel">
+                <div class="panel-header" id="chatbotHeader">
+                    <span>Chatbot</span>
+                    <button id="chatbotClose" class="panel-close" aria-label="Đóng chatbot">×</button>
+                </div>
+                <div class="resize-handle handle-n" data-dir="n"></div>
+                <div class="resize-handle handle-ne" data-dir="ne"></div>
+                <div class="resize-handle handle-e" data-dir="e"></div>
+                <div class="resize-handle handle-se" data-dir="se"></div>
+                <div class="resize-handle handle-s" data-dir="s"></div>
+                <div class="resize-handle handle-sw" data-dir="sw"></div>
+                <div class="resize-handle handle-w" data-dir="w"></div>
+                <div class="resize-handle handle-nw" data-dir="nw"></div>
+                <div class="chat-body">
+                    <div class="chat-log" id="chatLog"></div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Hỏi về địa điểm..." onkeydown="if(event.key==='Enter') handleSendButton()">
+                        <button id="webSearchBtn" title="Tìm trên mạng">🌐</button>
+                        <button id="sendBtn" onclick="handleSendButton()">↑</button>
+                    </div>
+                </div>
+            </div>
+            <div id="webSearchNotice" class="web-search-notice" role="status" aria-live="polite" aria-hidden="true">
+                <button id="webSearchNoticeClose" type="button" class="web-search-notice-close" aria-label="Đóng thông báo">×</button>
+                <div class="web-search-notice-title">Lưu ý</div>
+                <div class="web-search-notice-text">Thông tin trên mạng có thể chưa chính xác, vui lòng cân nhắc trước khi sử dụng.</div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='smart_map.js') }}?v=osm23"></script>
+</body>
+</html>

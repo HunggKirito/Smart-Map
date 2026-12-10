@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header intro">
+  <div class="logo">
+    <img src="{{ url_for('static', filename='assets/logo.png') }}"
+         alt="Smart Map" />
+    <span>Smart Map</span>
+  </div>
+
+  <nav class="nav">
+    <a href="wiki">Wiki</a>
+    <a href="https://github.com/HungVNacc1/Smart-Map/">Github</a>
+    <a href="aboutme">Về chúng tôi</a>
+  </nav>
+</header>
+
+<section class="hero intro">
+  <div class="hero-text">
+    <h1>
+      Smart Map<br>
+      <span>Bản đồ thông minh</span> phục vụ cho<br>
+      chương trình <strong>Giáo Dục Địa Phương</strong>
+    </h1>
+
+    <p>
+      Smart Map giúp bạn trực quan hóa thông tin, kết nối dữ liệu và khám phá kiến thức
+      các xã, phường theo cách trực quan, nhanh chóng và dễ hiểu.
+    </p>
+
+    <!-- CTA floating nhẹ -->
+    <a href="/map" class="cta float">Trải nghiệm ngay →</a>
+  </div>
+
+  <div class="hero-mockup">
+    <!-- Map đứng yên -->
+    <img class="map-img"
+         src="{{ url_for('static', filename='assets/map-preview.png') }}"
+         alt="Map preview" />
+
+    <!-- UI floating nhẹ -->
+    <img class="ui-img chatbot float"
+         src="{{ url_for('static', filename='assets/chatbot.png') }}"
+         alt="Chatbot UI" />
+
+    <img class="ui-img location float"
+         src="{{ url_for('static', filename='assets/location-info.png') }}"
+         alt="Location info" />
+  </div>
+</section>
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
