@@ -1,3 +1,6 @@
+# ❗Note: Nhóm này đã được giải khá ưng ý và giờ cảm thấy không cần thiết nên đã upload source code toàn bộ dự án lên cho các bạn đi sau có cơ hội tìm hiểu thêm, miễn phí sử dụng code không cần xin phép:>
+Rất chi là skibidi🐧
+---
 # Smart Map
 Đây là dự án bản đồ mã nguồn mở bản nguồn mở tích hợp trợ lý AI dành cho thành phố Đà Nẵng
 ## Giới thiệu
