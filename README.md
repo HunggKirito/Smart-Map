@@ -45,6 +45,6 @@ Rất chi là skibidi🐧
       </td>
     </tr>
   </table>
-## Muốn trải nghiệm? Truy cập ngay👉[Smartmap](http://dnsm.ddns.net)
+## Muốn trải nghiệm? Truy cập ngay👉[Smartmap]([http://dnsm.ddns.net](https://watchbutdonotlearn.github.io/)) (Link dead btw, cố chấp nhấn vào sẽ bị hậu quả khôn lường)
 ### Và nếu bạn thấy dự án chúng tôi hay, bạn có thể donate cho chúng tôi để chúng tôi có thể phát triển dự án một cách ổn định và tốt đẹp hơn!
 **Lưu ý**: Đây là dự án đang trong giai đoạn phát triển và thử nghiệm, nếu có vấn đề gì xin đóng góp tại mục Issues.
