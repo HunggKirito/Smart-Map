@@ -1,4 +1,4 @@
-# ❗Note: Nhóm này đã được giải khá ưng ý và giờ cảm thấy không cần thiết nên đã upload source code toàn bộ dự án lên cho các bạn đi sau có cơ hội tìm hiểu thêm, miễn phí sử dụng code không cần xin phép:>
+# ❗Note: Nhóm này đã được giải khá ưng ý và giờ cảm thấy không cần thiết để giữ dự án nên đã upload source code toàn bộ dự án lên cho các bạn đi sau có cơ hội tìm hiểu thêm, miễn phí sử dụng code không cần xin phép:>
 Rất chi là skibidi🐧
 ---
 # Smart Map
